@@ -1,0 +1,58 @@
+/* Dizajnové tokeny prevzaté z Figma návrhu (UX2-Semenov-Serhii). */
+:root {
+  /* Farby */
+  --color-bg: #ffffff;
+  --color-page: #eef1f5;
+  --color-surface: #f5f7f9;
+  --color-border: #d9e0e7;
+  --color-text: #182d44;
+  --color-text-muted: #5d6b7c; /* o odtieň tmavšia než #667587 kvôli kontrastu 4.5:1 */
+
+  --color-primary: #126ba8;
+  --color-primary-hover: #0e598c;
+  --color-primary-soft: #edf5fc;
+  --color-primary-softer: #e3f0fa;
+
+  --color-danger: #c72835;
+  --color-danger-hover: #a81f2b;
+  --color-danger-soft: #fff1f2;
+
+  --color-warning-soft: #fffbe6;
+  --color-warning-border: #f0d76a;
+  --color-warning-strong: #a8780f;
+
+  --color-accent: #6d4ba3;
+  --color-accent-soft: #f6f2fc;
+
+  --color-on-solid: #ffffff;
+
+  /* Typografia */
+  --font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-size-sm: 0.875rem; /* 14 */
+  --font-size-md: 1rem; /* 16 */
+  --font-size-lg: 1.1875rem; /* 19 */
+  --font-size-title-lg: 1.625rem; /* 26 */
+  --font-size-title-xl: 1.875rem; /* 30 */
+
+  /* Rozostupy */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Tvary */
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 100px;
+
+  /* Rozmery */
+  --control-height: 56px;
+  --touch-target: 44px;
+  --content-max: 560px;
+  --content-max-wide: 880px;
+
+  --focus-ring: 3px solid var(--color-primary);
+}

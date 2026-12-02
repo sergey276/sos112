@@ -1,0 +1,98 @@
+# 112 SOS – implementovaný prototyp
+
+Webový prototyp aplikácie na nahlásenie mimoriadnej udalosti na linku 112 (React + HTML + CSS).
+Predmet UX2, 3. odovzdávka. Autor: Serhii Semenov.
+
+## Inštalácia a spustenie
+
+Potrebujete Node.js 18 alebo novší.
+
+```bash
+git clone <ODKAZ-NA-REPOZITAR>
+cd <NAZOV-REPOZITARA>
+npm install
+npm run dev
+```
+
+Aplikácia beží na adrese, ktorú vypíše terminál (štandardne http://localhost:5173).
+
+Produkčný build: `npm run build`, náhľad buildu: `npm run preview`.
+
+### Ako prejsť scenáre
+
+- **Hlavný scenár:** vyberte typ udalosti → počkajte na načítanie GPS a popíšte orientačné body → odpovedzte na otázku o zranených → *Odoslať Núdzový Signál* → potvrdenie s pokynmi.
+- **Problémový scenár (zlyhanie GPS):** pod aplikáciou zaškrtnite *Simulovať zlyhanie GPS* (alebo otvorte adresu s `?gps=fail`). V kroku 2 sa zobrazí varovanie, tlačidlo *Skúsiť znova* a *Rýchle Volanie 112*; hlásenie sa dá dokončiť iba so slovným popisom miesta.
+- **Neštandardný stav:** pokus pokračovať bez popisu orientačných bodov zobrazí chybovú správu pri poli.
+- **Responzivita:** zmeňte šírku okna – od 768 px sa rozloženie mení (4 karty v rade, mapa vedľa formulára).
+
+GPS a odoslanie hlásenia sú simulované lokálne, prototyp nemá backend. Hlasový vstup používa skutočné rozpoznávanie reči prehliadača (Web Speech API, mikrofón zariadenia); v prehliadačoch bez podpory sa ako náhrada vloží ukážkový text. Vďaka `server.host` sa dá prototyp otvoriť aj z telefónu alebo tabletu v rovnakej Wi-Fi sieti (adresu „Network“ vypíše terminál po `npm run dev`).
+
+## Videoprezentácia
+
+<!-- TODO: vložte odkaz na YouTube video (Unlisted, max. 3 minúty) -->
+Odkaz: **DOPLNIŤ**
+
+## Reflexia
+
+<!-- NÁVRH: skontrolujte, upravte podľa vlastných zistení a doplňte výsledky testovania. -->
+
+### Najdôležitejšie zmeny oproti digitálnemu prototypu
+
+- Zlyhanie GPS už nie je samostatná statická obrazovka, ale stav kroku 2: pribudlo vysvetlenie, čo sa stalo, a tlačidlo *Skúsiť znova*.
+- Výstražný pruh používa farby dizajnového systému (`#c72835` na svetlom podklade) namiesto čistej červenej `#f40b0b` s čiernym textom.
+- Zvolená odpoveď na otázku o zranených je zvýraznená modrým rámom a pozadím; v návrhu sa líšila iba hrúbkou sivého rámu.
+- Povinné pole s orientačnými bodmi má chybovú správu pri pokuse pokračovať naprázdno.
+- Pribudlo rozloženie pre tablet a desktop, viditeľný fokus pre klávesnicu a tlačidlo *Nové hlásenie* na potvrdení.
+
+### Ktoré pôvodné rozhodnutie sa ukázalo ako nesprávne
+
+Problémový scenár bol navrhnutý ako kópia obrazovky s červeným pruhom a obrázkom nefunkčnej mapy. Používateľ sa z neho nedozvedel, čo má urobiť, a nemal možnosť zistenie polohy zopakovať. Až pri implementácii sa ukázalo, že zlyhanie GPS je stav, z ktorého sa treba vedieť vrátiť, nie samostatná obrazovka.
+
+### Ktorý problém zostal nevyriešený
+
+- Poloha a odoslanie hlásenia sú simulované; skutočné správanie (povolenia prehliadača, presnosť GPS) nie je overené.
+- Rozpoznávanie reči vyžaduje podporovaný prehliadač a zabezpečený kontext (https alebo localhost); inde sa použije len náhradný ukážkový text.
+- Prototyp nerieši výpadok internetového pripojenia pri odosielaní hlásenia.
+- Prepínač jazyka je dostupný iba na prvej obrazovke.
+
+### Čo by som testoval alebo zmenil v ďalšej iterácii
+
+- Či povinný popis orientačných bodov nezdržiava používateľa v hlavnom scenári, keď GPS funguje.
+- Zrozumiteľnosť stavu zlyhania GPS s používateľmi v časovej tiesni (čas do odoslania hlásenia, počet chýb).
+- Skutočné rozhranie Geolocation API a záložné odoslanie hlásenia cez SMS pri výpadku dát.
+
+## Deklarácia použitia generatívnej AI
+
+<!-- Upravte podľa pravidiel predmetu a podľa toho, čo ste naozaj použili. -->
+
+Pri tvorbe prototypu bola použitá generatívna AI:
+
+- **Figma Make** – vytvorenie hlavnej štruktúry obrazoviek a komponentov. <!-- ponechajte, iba ak ste ho použili -->
+- **Claude (Anthropic)** – prepis návrhu z Figma Design do React komponentov a CSS, návrh štruktúry projektu a koncept textu README.
+
+Vygenerovaný kód som skontroloval, spustil a upravil; za výsledok zodpovedám ja.
+
+## Nepovinné podklady
+
+- Figma Design: https://www.figma.com/design/vAB0izn9Lhq0DWLAzocL75/UX2-Semenov-Serhii
+
+### Štruktúra kódu
+
+```
+src/
+  components/   opakovane použiteľné komponenty (Button, TextAreaField, LocationMap…)
+  screens/      štyri obrazovky scenára
+  hooks/        simulované GPS, fokus po zmene obrazovky
+  i18n/         texty SK/EN a jazykový kontext
+  data/         simulované lokálne dáta
+  styles/       dizajnové tokeny, základ, štýly komponentov
+```
+
+### Prehľad zmien
+
+| Problém alebo zistenie | Vykonaná zmena | Zdroj rozhodnutia | Stav overenia |
+| --- | --- | --- | --- |
+| Zlyhanie GPS nemalo cestu späť | Tlačidlo *Skúsiť znova* a vysvetľujúci text | Implementácia | Doplniť |
+| Výstražný pruh mimo farebnej palety | Farby z dizajnových tokenov | Kontrola konzistentnosti | Doplniť |
+| Nevýrazný stav zvolenej odpovede | Modrý rám a pozadie | Kontrola prístupnosti | Doplniť |
+| Chýbala spätná väzba pri prázdnom povinnom poli | Chybová správa a fokus na pole | Implementácia | Doplniť |
