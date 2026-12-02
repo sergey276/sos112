@@ -41,6 +41,7 @@ Odkaz: **DOPLNIŤ**
 - Výstražný pruh používa farby dizajnového systému (`#c72835` na svetlom podklade) namiesto čistej červenej `#f40b0b` s čiernym textom.
 - Zvolená odpoveď na otázku o zranených je zvýraznená modrým rámom a pozadím; v návrhu sa líšila iba hrúbkou sivého rámu.
 - Povinné pole s orientačnými bodmi má chybovú správu pri pokuse pokračovať naprázdno.
+- Zapracované zistenia z prvého testovania digitálneho prototypu: výrazné varovanie o zlyhaní GPS (účastník 4), hlasový vstup pri popise miesta (účastník 2), tlačidlo *Rýchle Volanie 112* hneď na prvej obrazovke (účastník 3) a prepínač SK/EN (účastník 1).
 - Pribudlo rozloženie pre tablet a desktop, viditeľný fokus pre klávesnicu a tlačidlo *Nové hlásenie* na potvrdení.
 
 ### Ktoré pôvodné rozhodnutie sa ukázalo ako nesprávne
@@ -53,7 +54,7 @@ Problémový scenár bol navrhnutý ako kópia obrazovky s červeným pruhom a o
 - Rozpoznávanie reči vyžaduje podporovaný prehliadač a zabezpečený kontext (https alebo localhost); inde sa použije len náhradný ukážkový text.
 - Prototyp nerieši výpadok internetového pripojenia pri odosielaní hlásenia.
 - Prepínač jazyka je dostupný iba na prvej obrazovke.
-- Používateľské testovanie implementovaného prototypu som nerobil, preto nemám výsledky na porovnanie s prvým testovaním.
+- Zapracované zistenia z prvého testovania som po implementácii znova s používateľmi neoveril; druhé používateľské testovanie implementovaného prototypu som nerobil, takže nemám výsledky na porovnanie.
 
 ### Čo by som testoval alebo zmenil v ďalšej iterácii
 
@@ -94,3 +95,7 @@ src/
 | Výstražný pruh mimo farebnej palety | Farby z dizajnových tokenov | Kontrola konzistentnosti | Implementované (`--color-danger` v `tokens.css`) |
 | Nevýrazný stav zvolenej odpovede | Modrý rám a pozadie | Kontrola prístupnosti | Implementované, bez používateľského testovania |
 | Chýbala spätná väzba pri prázdnom povinnom poli | Chybová správa a fokus na pole | Implementácia | Implementované, overené v kóde a buildom |
+| Účastník 4 – chyba GPS nebola na prvý pohľad zrejmá (🔴 vysoká) | Výrazný banner „VAROVANIE: Zlyhanie GPS“ a preškrtnutý červený marker na mape | 1. používateľské testovanie | Implementované, opätovne neotestované |
+| Účastník 2 – písanie v strese je pomalé (🔴 vysoká) | Hlasový vstup (mikrofón) pri popise polohy | 1. používateľské testovanie | Implementované, opätovne neotestované |
+| Účastník 3 – SOS chýbalo na úvodnej obrazovke (🔴 vysoká) | Tlačidlo *Rýchle Volanie 112* na prvej obrazovke | 1. používateľské testovanie | Implementované, opätovne neotestované |
+| Účastník 1 – potreboval aplikáciu v angličtine (🟡 stredná) | Anglická verzia s prepínačom SK/EN | 1. používateľské testovanie | Implementované, opätovne neotestované |
