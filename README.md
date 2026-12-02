@@ -8,8 +8,8 @@ Predmet UX2, 3. odovzdávka. Autor: Serhii Semenov.
 Potrebujete Node.js 18 alebo novší.
 
 ```bash
-git clone <ODKAZ-NA-REPOZITAR>
-cd <NAZOV-REPOZITARA>
+git clone https://github.com/sergey276/sos112.git
+cd sos112
 npm install
 npm run dev
 ```
