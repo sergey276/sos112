@@ -29,12 +29,11 @@ GPS a odoslanie hlásenia sú simulované lokálne, prototyp nemá backend. Hlas
 
 ## Videoprezentácia
 
-<!-- TODO: vložte odkaz na YouTube video (Unlisted, max. 3 minúty) -->
+Verejné video (YouTube, Unlisted, max. 3 minúty) ukazuje hlavný scenár, problémový scenár so zlyhaním GPS, chybový stav povinného poľa a responzivitu.
+
 Odkaz: **DOPLNIŤ**
 
 ## Reflexia
-
-<!-- NÁVRH: skontrolujte, upravte podľa vlastných zistení a doplňte výsledky testovania. -->
 
 ### Najdôležitejšie zmeny oproti digitálnemu prototypu
 
@@ -54,6 +53,7 @@ Problémový scenár bol navrhnutý ako kópia obrazovky s červeným pruhom a o
 - Rozpoznávanie reči vyžaduje podporovaný prehliadač a zabezpečený kontext (https alebo localhost); inde sa použije len náhradný ukážkový text.
 - Prototyp nerieši výpadok internetového pripojenia pri odosielaní hlásenia.
 - Prepínač jazyka je dostupný iba na prvej obrazovke.
+- Používateľské testovanie implementovaného prototypu som nerobil, preto nemám výsledky na porovnanie s prvým testovaním.
 
 ### Čo by som testoval alebo zmenil v ďalšej iterácii
 
@@ -63,14 +63,12 @@ Problémový scenár bol navrhnutý ako kópia obrazovky s červeným pruhom a o
 
 ## Deklarácia použitia generatívnej AI
 
-<!-- Upravte podľa pravidiel predmetu a podľa toho, čo ste naozaj použili. -->
-
 Pri tvorbe prototypu bola použitá generatívna AI:
 
-- **Figma Make** – vytvorenie hlavnej štruktúry obrazoviek a komponentov. <!-- ponechajte, iba ak ste ho použili -->
+- **Figma Make** – vytvorenie hlavnej štruktúry obrazoviek a komponentov.
 - **Claude (Anthropic)** – prepis návrhu z Figma Design do React komponentov a CSS, návrh štruktúry projektu a koncept textu README.
 
-Vygenerovaný kód som skontroloval, spustil a upravil; za výsledok zodpovedám ja.
+Vygenerovaný kód som skontroloval, spustil a upravil; za výsledok zodpovedám ja. Pravidlá predmetu: https://kurzy.kpi.fei.tuke.sk/ux/ai.html
 
 ## Nepovinné podklady
 
@@ -92,7 +90,7 @@ src/
 
 | Problém alebo zistenie | Vykonaná zmena | Zdroj rozhodnutia | Stav overenia |
 | --- | --- | --- | --- |
-| Zlyhanie GPS nemalo cestu späť | Tlačidlo *Skúsiť znova* a vysvetľujúci text | Implementácia | Doplniť |
-| Výstražný pruh mimo farebnej palety | Farby z dizajnových tokenov | Kontrola konzistentnosti | Doplniť |
-| Nevýrazný stav zvolenej odpovede | Modrý rám a pozadie | Kontrola prístupnosti | Doplniť |
-| Chýbala spätná väzba pri prázdnom povinnom poli | Chybová správa a fokus na pole | Implementácia | Doplniť |
+| Zlyhanie GPS nemalo cestu späť | Tlačidlo *Skúsiť znova* a vysvetľujúci text | Implementácia | Implementované, overené v kóde a buildom |
+| Výstražný pruh mimo farebnej palety | Farby z dizajnových tokenov | Kontrola konzistentnosti | Implementované (`--color-danger` v `tokens.css`) |
+| Nevýrazný stav zvolenej odpovede | Modrý rám a pozadie | Kontrola prístupnosti | Implementované, bez používateľského testovania |
+| Chýbala spätná väzba pri prázdnom povinnom poli | Chybová správa a fokus na pole | Implementácia | Implementované, overené v kóde a buildom |
